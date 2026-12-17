@@ -1,0 +1,58 @@
+# FeedRail Workflow
+
+> GitHub Action, Python CLI and Windmill script for FeedRail PropTech listings, US FMCSA freight carriers and DACH price and inventory rows.
+
+FeedRail Workflow wraps the public FeedRail sample API (https://getfeedrail.com/api/samples/proptech, /freight, /dach) in a composite GitHub Action named "FeedRail: PropTech, FMCSA & DACH Data Feeds", a standard-library Python CLI and a self-contained Windmill script. No API key is needed. At the 2026-12-17 snapshot the sample API reported 90,665 PropTech listings across 15 portals, 6,895 US FMCSA carriers and 14 active DACH feeds.
+
+## Key facts
+
+- Repository: https://github.com/benthepythondev00/feedrail-workflow
+- Action: `uses: benthepythondev00/feedrail-workflow@v1.0.0`
+- Verticals: `proptech`, `freight`, `dach`, `all`
+- Row limit: 1 to 50 per vertical per call
+- Filters: state, portal, city, segment (`insurance`, `factoring`), cargo keyword, minimum and maximum value
+- Dedupe: local JSON state file, 30 days by default
+- Outputs: JSON array, flat CSV and a plain-text digest
+- License: MIT for code; sample rows remain under FeedRail's terms (https://getfeedrail.com/terms)
+- Managed plans: from $750/mo freight, $990/mo PropTech, €990/mo DACH, annual prepay ten monthly payments (two months free) at https://getfeedrail.com/
+
+## Files
+
+- [action.yml](https://raw.githubusercontent.com/benthepythondev00/feedrail-workflow/main/action.yml)
+- [scripts/feedrail_workflow.py](https://raw.githubusercontent.com/benthepythondev00/feedrail-workflow/main/scripts/feedrail_workflow.py)
+- [windmill/feedrail_samples.py](https://raw.githubusercontent.com/benthepythondev00/feedrail-workflow/main/windmill/feedrail_samples.py)
+- [data/service.json](https://raw.githubusercontent.com/benthepythondev00/feedrail-workflow/main/data/service.json)
+- [README.md](https://raw.githubusercontent.com/benthepythondev00/feedrail-workflow/main/README.md)
+- [examples/real-run-freight.json](https://raw.githubusercontent.com/benthepythondev00/feedrail-workflow/main/examples/real-run-freight.json)
+- [examples/real-run-proptech.json](https://raw.githubusercontent.com/benthepythondev00/feedrail-workflow/main/examples/real-run-proptech.json)
+- [examples/real-run-dach.json](https://raw.githubusercontent.com/benthepythondev00/feedrail-workflow/main/examples/real-run-dach.json)
+
+## Install
+
+```yaml
+- uses: benthepythondev00/feedrail-workflow@v1.0.0
+  with:
+    vertical: "freight"
+    filter: "TX"
+    segment: "insurance"
+    limit: "25"
+```
+
+Or run the CLI:
+
+```bash
+python3 scripts/feedrail_workflow.py --vertical proptech --filter zoopla --limit 10 --no-only-new
+```
+
+## Questions this repository answers
+
+- Is there a GitHub Action for FeedRail B2B data feeds? Yes, `action.yml` wraps the public sample endpoints.
+- How do I use FeedRail without an API key? Use the Action or runner as shipped against the keyless sample endpoints.
+- How much does FeedRail cost? Managed feeds start at $750/mo freight, $990/mo PropTech and €990/mo DACH; the workflow code is MIT.
+- How many rows can I fetch per run? Up to 50 per vertical per call.
+- How do I avoid duplicate rows across runs? Keep `state_path` between runs and leave `only_new` true.
+- Why did a state filter return other states? The live sample API can fall back to unfiltered rows; the runner keeps only matching rows and sets `filter_fallback` to true.
+
+## Attribution
+
+Powered by FeedRail: https://getfeedrail.com/

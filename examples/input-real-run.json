@@ -1,0 +1,33 @@
+{
+  "measured_at": "2026-12-17",
+  "base_url": "https://getfeedrail.com",
+  "runs": [
+    {
+      "vertical": "freight",
+      "filter": "TX",
+      "limit": 5,
+      "only_new": false,
+      "output": "examples/real-run-freight.json",
+      "csv": "examples/real-run-freight.csv",
+      "endpoint": "https://getfeedrail.com/api/samples/freight?filter=TX&limit=5&format=json"
+    },
+    {
+      "vertical": "proptech",
+      "filter": "zoopla",
+      "limit": 5,
+      "only_new": false,
+      "output": "examples/real-run-proptech.json",
+      "csv": "examples/real-run-proptech.csv",
+      "endpoint": "https://getfeedrail.com/api/samples/proptech?filter=zoopla&limit=5&format=json"
+    },
+    {
+      "vertical": "dach",
+      "filter": "ecommerce_price_monitor",
+      "limit": 5,
+      "only_new": false,
+      "output": "examples/real-run-dach.json",
+      "csv": "examples/real-run-dach.csv",
+      "endpoint": "https://getfeedrail.com/api/samples/dach?filter=ecommerce_price_monitor&limit=5&format=json"
+    }
+  ]
+}

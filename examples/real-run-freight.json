@@ -1,0 +1,118 @@
+[
+  {
+    "vertical": "freight",
+    "dedupe_key": "5191655",
+    "dot_number": "5191655",
+    "legal_name": "RH TRUCKING LLC",
+    "dba_name": "",
+    "phy_city": "VICTORIA",
+    "phy_state": "TX",
+    "phy_zip": "77904-3444",
+    "phone": "(361) 703-7999",
+    "email_address": "brianhaas43@yahoo.com",
+    "company_officer": "BRIAN HAAS",
+    "power_units": 3,
+    "total_drivers": 2,
+    "fleet_tier": "small_fleet",
+    "operation_class": "PRIVATE PROPERTY;AUTHORIZED FOR HIRE",
+    "cargo": [
+      "Motor Vehicles",
+      "Building Materials",
+      "Farm Supplies",
+      "Construction",
+      "Hazmat"
+    ],
+    "add_date": "2026-12-14",
+    "is_new_authority": true
+  },
+  {
+    "vertical": "freight",
+    "dedupe_key": "5983508",
+    "dot_number": "5983508",
+    "legal_name": "TRIPLE JS TRANSPORT LLC",
+    "dba_name": "",
+    "phy_city": "HOUSTON",
+    "phy_state": "TX",
+    "phy_zip": "77039-1410",
+    "phone": "(281) 701-5485",
+    "email_address": "jlisidron1@gmail.com",
+    "company_officer": "JOSE LOPEZ",
+    "power_units": 2,
+    "total_drivers": 2,
+    "fleet_tier": "small_fleet",
+    "operation_class": "AUTHORIZED FOR HIRE",
+    "cargo": [
+      "General Freight",
+      "Paper Products"
+    ],
+    "add_date": "2026-12-14",
+    "is_new_authority": true
+  },
+  {
+    "vertical": "freight",
+    "dedupe_key": "5871845",
+    "dot_number": "5871845",
+    "legal_name": "MEX-TEX TRANSPORTE Y LOGISTICA LLC",
+    "dba_name": "",
+    "phy_city": "LAREDO",
+    "phy_state": "TX",
+    "phy_zip": "78045-7948",
+    "phone": "(956) 528-8484",
+    "email_address": "managerusa@mextextransporteylogistica.net",
+    "company_officer": "ULISES LOPEZ CUESTA",
+    "power_units": 2,
+    "total_drivers": 1,
+    "fleet_tier": "small_fleet",
+    "operation_class": "AUTHORIZED FOR HIRE",
+    "cargo": [
+      "General Freight"
+    ],
+    "add_date": "2026-12-14",
+    "is_new_authority": true
+  },
+  {
+    "vertical": "freight",
+    "dedupe_key": "5859474",
+    "dot_number": "5859474",
+    "legal_name": "STOMMY LOGISTIC LLC",
+    "dba_name": "",
+    "phy_city": "RICHMOND",
+    "phy_state": "TX",
+    "phy_zip": "77407-1667",
+    "phone": "(832) 290-1017",
+    "email_address": "kankonny@icloud.com",
+    "company_officer": "YASER HAMADA",
+    "power_units": 1,
+    "total_drivers": 1,
+    "fleet_tier": "owner_operator",
+    "operation_class": "AUTHORIZED FOR HIRE",
+    "cargo": [
+      "General Freight"
+    ],
+    "add_date": "2026-12-14",
+    "is_new_authority": true
+  },
+  {
+    "vertical": "freight",
+    "dedupe_key": "5778379",
+    "dot_number": "5778379",
+    "legal_name": "ONSITE COMMERCIAL CONSTRUCTION",
+    "dba_name": "",
+    "phy_city": "RHOME",
+    "phy_state": "TX",
+    "phy_zip": "76078",
+    "phone": "(214) 934-7767",
+    "email_address": "bryan@onsite-cc.com",
+    "company_officer": "PHILIP BIONDOLILLO",
+    "power_units": 1,
+    "total_drivers": 1,
+    "fleet_tier": "owner_operator",
+    "operation_class": "PRIVATE PROPERTY;AUTHORIZED FOR HIRE",
+    "cargo": [
+      "Building Materials",
+      "Construction"
+    ],
+    "add_date": "2026-12-14",
+    "is_new_authority": true
+  }
+]

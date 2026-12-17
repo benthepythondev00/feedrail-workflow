@@ -1,0 +1,279 @@
+{
+  "service": "FeedRail",
+  "service_url": "https://getfeedrail.com/",
+  "measured_at": "2026-12-17",
+  "stats": {
+    "proptech_listings": 90665,
+    "proptech_portals": 15,
+    "freight_carriers": 6895,
+    "freight_new_authorities": 6895,
+    "dach_feeds_active": 14,
+    "sla_uptime": "99.5%",
+    "async_proof_eta_hours": 24,
+    "updated_at": "2026-12-17T03:02:50Z"
+  },
+  "plans": {
+    "proptech_feed_monthly": {
+      "name": "FeedRail PropTech — Managed Feed (Monthly)",
+      "vertical": "proptech",
+      "display": "$990/mo",
+      "unit_amount": 99000,
+      "currency": "usd",
+      "interval": "month"
+    },
+    "proptech_feed_annual": {
+      "name": "FeedRail PropTech — Managed Feed (Annual · 2 Months Free)",
+      "vertical": "proptech",
+      "display": "$9,900/yr",
+      "unit_amount": 990000,
+      "currency": "usd",
+      "interval": "year"
+    },
+    "proptech_pipeline_monthly": {
+      "name": "FeedRail PropTech — Dedicated Pipeline (Monthly)",
+      "vertical": "proptech",
+      "display": "$2,950/mo",
+      "unit_amount": 295000,
+      "currency": "usd",
+      "interval": "month"
+    },
+    "proptech_pipeline_annual": {
+      "name": "FeedRail PropTech — Dedicated Pipeline (Annual · 2 Months Free)",
+      "vertical": "proptech",
+      "display": "$29,500/yr",
+      "unit_amount": 2950000,
+      "currency": "usd",
+      "interval": "year"
+    },
+    "proptech_cluster_monthly": {
+      "name": "FeedRail PropTech — Enterprise Cluster (Monthly)",
+      "vertical": "proptech",
+      "display": "$5,500/mo",
+      "unit_amount": 550000,
+      "currency": "usd",
+      "interval": "month"
+    },
+    "proptech_cluster_annual": {
+      "name": "FeedRail PropTech — Enterprise Cluster (Annual · 2 Months Free)",
+      "vertical": "proptech",
+      "display": "$55,000/yr",
+      "unit_amount": 5500000,
+      "currency": "usd",
+      "interval": "year"
+    },
+    "freight_feed_monthly": {
+      "name": "FeedRail Freight — Daily FMCSA Authority Feed (Monthly)",
+      "vertical": "freight",
+      "display": "$750/mo",
+      "unit_amount": 75000,
+      "currency": "usd",
+      "interval": "month"
+    },
+    "freight_feed_annual": {
+      "name": "FeedRail Freight — Daily FMCSA Authority Feed (Annual · 2 Months Free)",
+      "vertical": "freight",
+      "display": "$7,500/yr",
+      "unit_amount": 750000,
+      "currency": "usd",
+      "interval": "year"
+    },
+    "freight_pipeline_monthly": {
+      "name": "FeedRail Freight — Enriched Carrier Pipeline (Monthly)",
+      "vertical": "freight",
+      "display": "$2,950/mo",
+      "unit_amount": 295000,
+      "currency": "usd",
+      "interval": "month"
+    },
+    "freight_pipeline_annual": {
+      "name": "FeedRail Freight — Enriched Carrier Pipeline (Annual · 2 Months Free)",
+      "vertical": "freight",
+      "display": "$29,500/yr",
+      "unit_amount": 2950000,
+      "currency": "usd",
+      "interval": "year"
+    },
+    "freight_enterprise_monthly": {
+      "name": "FeedRail Freight — Multi-Branch Custom Pipeline (Monthly)",
+      "vertical": "freight",
+      "display": "$4,950/mo",
+      "unit_amount": 495000,
+      "currency": "usd",
+      "interval": "month"
+    },
+    "freight_enterprise_annual": {
+      "name": "FeedRail Freight — Multi-Branch Custom Pipeline (Annual · 2 Months Free)",
+      "vertical": "freight",
+      "display": "$49,500/yr",
+      "unit_amount": 4950000,
+      "currency": "usd",
+      "interval": "year"
+    },
+    "dach_feed_monthly": {
+      "name": "FeedRail DACH — Managed Preis- & Markt-Feed (Monatlich)",
+      "vertical": "dach",
+      "display": "€990/mo",
+      "unit_amount": 99000,
+      "currency": "eur",
+      "interval": "month"
+    },
+    "dach_feed_annual": {
+      "name": "FeedRail DACH — Managed Feed (Jaehrlich · 2 Monate gratis)",
+      "vertical": "dach",
+      "display": "€9.900/yr",
+      "unit_amount": 990000,
+      "currency": "eur",
+      "interval": "year"
+    },
+    "dach_pipeline_monthly": {
+      "name": "FeedRail DACH — Automatisierte Tarif- & Lead-Pipeline (Monatlich)",
+      "vertical": "dach",
+      "display": "€2.950/mo",
+      "unit_amount": 295000,
+      "currency": "eur",
+      "interval": "month"
+    },
+    "dach_pipeline_annual": {
+      "name": "FeedRail DACH — Tarif- & Lead-Pipeline (Jaehrlich · 2 Monate gratis)",
+      "vertical": "dach",
+      "display": "€29.500/yr",
+      "unit_amount": 2950000,
+      "currency": "eur",
+      "interval": "year"
+    },
+    "dach_enterprise_monthly": {
+      "name": "FeedRail DACH — Dedicated ERP & Daten-Cluster (Monatlich)",
+      "vertical": "dach",
+      "display": "€5.500/mo",
+      "unit_amount": 550000,
+      "currency": "eur",
+      "interval": "month"
+    },
+    "dach_enterprise_annual": {
+      "name": "FeedRail DACH — Dedicated Cluster (Jaehrlich · 2 Monate gratis)",
+      "vertical": "dach",
+      "display": "€55.000/yr",
+      "unit_amount": 5500000,
+      "currency": "eur",
+      "interval": "year"
+    }
+  },
+  "endpoints": [
+    "/",
+    "/api/async-spec",
+    "/api/checkout",
+    "/api/download/{token}",
+    "/api/event",
+    "/api/metrics",
+    "/api/plans",
+    "/api/sample-request",
+    "/api/samples/{vertical}",
+    "/api/webhooks/stripe",
+    "/checkout/success",
+    "/compare",
+    "/compare/",
+    "/dach",
+    "/dach/",
+    "/favicon.ico",
+    "/freight",
+    "/freight/",
+    "/health",
+    "/llms.txt",
+    "/privacy",
+    "/proptech",
+    "/proptech/",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/terms"
+  ],
+  "sample_fields": {
+    "proptech": [
+      "address",
+      "area",
+      "area_unit",
+      "baths",
+      "beds",
+      "city",
+      "country",
+      "currency",
+      "kind",
+      "listed_at",
+      "postal_code",
+      "price",
+      "price_period",
+      "property_type",
+      "region",
+      "source",
+      "url"
+    ],
+    "freight": [
+      "add_date",
+      "cargo_json",
+      "company_officer",
+      "dba_name",
+      "dot_number",
+      "email_address",
+      "fleet_tier",
+      "is_new_authority",
+      "legal_name",
+      "operation_class",
+      "phone",
+      "phy_city",
+      "phy_state",
+      "phy_zip",
+      "power_units",
+      "total_drivers"
+    ],
+    "dach": [
+      "best_price_eur",
+      "captured_at",
+      "category",
+      "delta_pct",
+      "feed_type",
+      "in_stock",
+      "merchants_count",
+      "portal",
+      "prev_price_eur",
+      "sku_or_ean",
+      "title",
+      "url"
+    ]
+  },
+  "sample_rows_probed": {
+    "proptech": 2,
+    "freight": 2,
+    "dach": 2
+  },
+  "sample_limit_default": 10,
+  "sample_limit_max": 50,
+  "sample_filters": {
+    "proptech": {
+      "filter": "portal, country or city substring",
+      "segment": "not used by the sample endpoint"
+    },
+    "freight": {
+      "filter": "two-letter US state code",
+      "segment": "insurance or factoring"
+    },
+    "dach": {
+      "filter": "feed_type or portal substring",
+      "segment": "not used by the sample endpoint"
+    }
+  },
+  "sample_endpoints": {
+    "proptech": "https://getfeedrail.com/api/samples/proptech",
+    "freight": "https://getfeedrail.com/api/samples/freight",
+    "dach": "https://getfeedrail.com/api/samples/dach"
+  },
+  "source_terms": "https://getfeedrail.com/terms",
+  "privacy": "https://getfeedrail.com/privacy",
+  "openapi": "https://getfeedrail.com/openapi.json",
+  "llms_txt": "https://getfeedrail.com/llms.txt",
+  "compare": "https://getfeedrail.com/compare",
+  "starter_repo": "https://github.com/benthepythondev00/feedrail-starter",
+  "pricing_pages": {
+    "proptech": "https://getfeedrail.com/proptech",
+    "freight": "https://getfeedrail.com/freight",
+    "dach": "https://getfeedrail.com/dach"
+  }
+}

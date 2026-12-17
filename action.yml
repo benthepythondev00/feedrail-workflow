@@ -1,0 +1,113 @@
+name: FeedRail: PropTech, FMCSA & DACH Data Feeds
+description: Fetch PropTech listings, FMCSA carriers and DACH price rows from FeedRail samples with filters, dedupe, CSV and digest.
+author: benthepythondev
+branding:
+  icon: database
+  color: blue
+inputs:
+  vertical:
+    description: Feed to fetch. proptech, freight, dach or all. Defaults to freight.
+    required: false
+    default: freight
+  filter:
+    description: API filter. Two-letter US state for freight, portal or city for proptech, feed type or portal for dach. Empty means all.
+    required: false
+    default: ""
+  segment:
+    description: Freight segment only, insurance or factoring. Ignored on proptech and dach. Empty means all carriers.
+    required: false
+    default: ""
+  limit:
+    description: Rows to request per vertical. The public sample API accepts 1 to 50 rows per vertical.
+    required: false
+    default: "25"
+  min_value:
+    description: Minimum metric value. Price for proptech, power units for freight, best price in EUR for dach. 0 disables it.
+    required: false
+    default: "0"
+  max_value:
+    description: Maximum metric value. Price for proptech, power units for freight, best price in EUR for dach. 0 disables it.
+    required: false
+    default: "0"
+  cargo:
+    description: Freight only. Case-insensitive keyword matched against cargo types, such as Hazmat or General Freight.
+    required: false
+    default: ""
+  new_authorities_only:
+    description: Freight only. Set to true to keep carriers where is_new_authority is true.
+    required: false
+    default: "false"
+  only_new:
+    description: Set to true to drop rows already recorded in state_path within dedupe_days across scheduled runs.
+    required: false
+    default: "true"
+  state_path:
+    description: JSON file holding seen row keys and timestamps for duplicate prevention across runs.
+    required: false
+    default: feedrail-seen.json
+  dedupe_days:
+    description: Number of days a seen row stays suppressed before it may alert again.
+    required: false
+    default: "30"
+  output_path:
+    description: File path for the JSON array of normalized FeedRail rows.
+    required: false
+    default: feedrail-rows.json
+  csv_path:
+    description: File path for the flat CSV of normalized FeedRail rows.
+    required: false
+    default: feedrail-rows.csv
+  base_url:
+    description: FeedRail origin URL. Change only for a self-hosted mirror or a custom FeedRail delivery endpoint.
+    required: false
+    default: https://getfeedrail.com
+outputs:
+  count:
+    description: Number of rows saved after filters and dedupe.
+    value: ${{ steps.run.outputs.count }}
+  matched:
+    description: Number of rows matched before dedupe.
+    value: ${{ steps.run.outputs.matched }}
+  digest:
+    description: Plain-text digest of the saved rows, ready for Slack or email.
+    value: ${{ steps.run.outputs.digest }}
+  output_path:
+    description: Path of the written JSON file.
+    value: ${{ steps.run.outputs.output_path }}
+  csv_path:
+    description: Path of the written CSV file.
+    value: ${{ steps.run.outputs.csv_path }}
+  vertical:
+    description: Vertical used for the run, proptech, freight, dach or all.
+    value: ${{ steps.run.outputs.vertical }}
+  totals:
+    description: Live FeedRail totals reported by the sample endpoints.
+    value: ${{ steps.run.outputs.totals }}
+  filter_fallback:
+    description: true when the sample API fell back to unfiltered rows and the runner filtered them client-side.
+    value: ${{ steps.run.outputs.filter_fallback }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        FEEDRAIL_BASE_URL: ${{ inputs.base_url }}
+        FEEDRAIL_VERTICAL: ${{ inputs.vertical }}
+        FEEDRAIL_FILTER: ${{ inputs.filter }}
+        FEEDRAIL_SEGMENT: ${{ inputs.segment }}
+        FEEDRAIL_LIMIT: ${{ inputs.limit }}
+        FEEDRAIL_MIN_VALUE: ${{ inputs.min_value }}
+        FEEDRAIL_MAX_VALUE: ${{ inputs.max_value }}
+        FEEDRAIL_CARGO: ${{ inputs.cargo }}
+        FEEDRAIL_NEW_AUTHORITIES_ONLY: ${{ inputs.new_authorities_only }}
+        FEEDRAIL_ONLY_NEW: ${{ inputs.only_new }}
+        FEEDRAIL_STATE_PATH: ${{ inputs.state_path }}
+        FEEDRAIL_DEDUPE_DAYS: ${{ inputs.dedupe_days }}
+        FEEDRAIL_OUTPUT_PATH: ${{ inputs.output_path }}
+        FEEDRAIL_CSV_PATH: ${{ inputs.csv_path }}
+      run: |
+        python3 "${{ github.action_path }}/scripts/feedrail_workflow.py" \
+          --output "${{ inputs.output_path }}" \
+          --csv-output "${{ inputs.csv_path }}" \
+          --github-output "$GITHUB_OUTPUT"

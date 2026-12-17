@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.tmp
+.pytest_cache/
+feedrail-seen.json
+feedrail-rows.json
+feedrail-rows.csv
+.DS_Store
+.env
+node_modules/
